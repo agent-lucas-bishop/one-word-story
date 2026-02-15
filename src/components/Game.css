@@ -1,0 +1,238 @@
+.game {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.game-back {
+  color: var(--ink-faded);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.game-back:hover { color: var(--paper); }
+
+.game-progress-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.game-progress {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.game-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--internet-color), #e74c3c);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.game-word-count {
+  color: var(--ink-faded);
+  font-size: 0.8rem;
+  min-width: 60px;
+  text-align: right;
+}
+
+.game-paper {
+  flex: 1;
+  background: var(--paper);
+  border-radius: 4px;
+  padding: 2rem;
+  min-height: 300px;
+  max-height: calc(100vh - 240px);
+  overflow-y: auto;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.3),
+    inset 0 0 60px rgba(139,129,120,0.1);
+  position: relative;
+}
+
+/* Subtle ruled lines */
+.game-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(139,129,120,0.12) 31px,
+    rgba(139,129,120,0.12) 32px
+  );
+  pointer-events: none;
+  padding-top: 2rem;
+}
+
+.game-story {
+  font-family: var(--font-typewriter);
+  font-size: 1.2rem;
+  line-height: 2;
+  position: relative;
+  z-index: 1;
+}
+
+.story-word {
+  display: inline;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.story-word.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.user-word { color: var(--ink); }
+.internet-word { color: var(--internet-color); }
+
+.story-cursor {
+  animation: blink 1s infinite;
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.story-typing {
+  color: var(--internet-color);
+  display: inline-flex;
+  gap: 2px;
+}
+
+.typing-dot {
+  animation: typingBounce 1.2s infinite;
+  font-weight: bold;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+.game-input-area {
+  padding: 1rem 0;
+}
+
+.nudges {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.nudge-btn {
+  background: rgba(255,255,255,0.1);
+  color: var(--paper);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.2s;
+}
+.nudge-btn:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.game-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.game-input {
+  flex: 1;
+  background: rgba(255,255,255,0.1);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: var(--font-typewriter);
+}
+.game-input::placeholder { color: var(--ink-faded); }
+.game-input:focus {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.15);
+}
+.game-input:disabled {
+  opacity: 0.4;
+}
+
+.game-submit {
+  padding: 0.75rem 1.5rem;
+}
+.game-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn-nudge {
+  padding: 0.75rem;
+  font-size: 1.2rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+.btn-nudge:hover { background: rgba(255,255,255,0.1); }
+
+.game-finished {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.finished-label {
+  font-family: var(--font-typewriter);
+  color: var(--paper);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.finished-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.saved-check {
+  color: #2ecc71;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+}
+
+.toast {
+  color: #2ecc71;
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .game { padding: 0.5rem; }
+  .game-paper { padding: 1.25rem; min-height: 250px; max-height: calc(100vh - 220px); }
+  .game-story { font-size: 1rem; }
+  .game-input { font-size: 1rem; }
+}
